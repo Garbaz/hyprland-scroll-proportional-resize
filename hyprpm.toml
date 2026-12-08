@@ -1,0 +1,14 @@
+[repository]
+name = "hyprland-scroll-resize-fix"
+authors = ["Garbaz"]
+commit_pins = [
+    # Hyprland                                  hyprland-scroll-resize-fix
+]
+
+[scroll-resize-fix]
+description = "Mouse resizing in the scrolling layout moves the line between two windows"
+authors = ["Garbaz"]
+output = "scroll-resize-fix.so"
+build = [
+    "make all",
+]
