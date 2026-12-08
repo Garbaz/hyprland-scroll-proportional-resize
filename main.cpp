@@ -1,4 +1,4 @@
-// scroll-resize-fix: mouse resizing in the scrolling layout moves the line between two windows.
+// scroll-proportional-resize: mouse resizing in the scrolling layout moves the line between two windows.
 //
 // 1. A drag on a window border resizes along that border's axis only: the edge comes from the
 //    hover icon Hyprland already computed (CInputManager::m_borderIconDirection), so hover icon and
@@ -164,7 +164,7 @@ static void* findFunction(const std::string& name, std::string_view demangled) {
     for (const auto& fn : HyprlandAPI::findFunctionsByName(PHANDLE, name))
         if (fn.demangled.find(demangled) != std::string::npos)
             return fn.address;
-    throw std::runtime_error(std::format("[scroll-resize-fix] function {} not found", demangled));
+    throw std::runtime_error(std::format("[scroll-proportional-resize] function {} not found", demangled));
 }
 
 APICALL EXPORT std::string PLUGIN_API_VERSION() {
@@ -175,8 +175,8 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
     PHANDLE = handle;
 
     if (std::string{__hyprland_api_get_hash()} != __hyprland_api_get_client_hash()) {
-        HyprlandAPI::addNotification(PHANDLE, "[scroll-resize-fix] Version mismatch (headers ver is not equal to running hyprland ver)", CHyprColor{1.0, 0.2, 0.2, 1.0}, 5000);
-        throw std::runtime_error("[scroll-resize-fix] version mismatch");
+        HyprlandAPI::addNotification(PHANDLE, "[scroll-proportional-resize] Version mismatch (headers ver is not equal to running hyprland ver)", CHyprColor{1.0, 0.2, 0.2, 1.0}, 5000);
+        throw std::runtime_error("[scroll-proportional-resize] version mismatch");
     }
 
     g_dragBeginHook    = HyprlandAPI::createFunctionHook(PHANDLE, findFunction("dragBegin", "CDragStateController::dragBegin"), (void*)&hkDragBegin);
@@ -184,9 +184,9 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
     g_resizeTargetHook = HyprlandAPI::createFunctionHook(PHANDLE, findFunction("resizeTarget", "CScrollingAlgorithm::resizeTarget"), (void*)&hkResizeTarget);
 
     if (!g_dragBeginHook->hook() || !g_borderIconHook->hook() || !g_resizeTargetHook->hook())
-        throw std::runtime_error("[scroll-resize-fix] hooking failed");
+        throw std::runtime_error("[scroll-proportional-resize] hooking failed");
 
-    return {"scroll-resize-fix", "Mouse resizing moves the line between windows: one axis per border, widths traded with the neighbouring column", "Garbaz", "0.1"};
+    return {"scroll-proportional-resize", "Mouse resizing moves the line between windows: one axis per border, widths traded with the neighbouring column", "Garbaz", "0.1"};
 }
 
 APICALL EXPORT void PLUGIN_EXIT() {

@@ -1,14 +1,14 @@
 [repository]
-name = "hyprland-scroll-resize-fix"
+name = "hyprland-scroll-proportional-resize"
 authors = ["Garbaz"]
 commit_pins = [
-    # Hyprland                                  hyprland-scroll-resize-fix
+    # Hyprland                                  hyprland-scroll-proportional-resize
 ]
 
-[scroll-resize-fix]
+[scroll-proportional-resize]
 description = "Mouse resizing in the scrolling layout moves the line between two windows"
 authors = ["Garbaz"]
-output = "scroll-resize-fix.so"
+output = "scroll-proportional-resize.so"
 build = [
     "make all",
 ]

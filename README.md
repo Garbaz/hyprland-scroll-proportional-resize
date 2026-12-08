@@ -1,4 +1,4 @@
-# hyprland-scroll-resize-fix
+# hyprland-scroll-proportional-resize
 
 A Hyprland plugin for the scrolling layout: resizing a window with the mouse moves the line
 between two windows, within the current view.
@@ -28,8 +28,8 @@ The plugin has no options.
 ## Install
 
 ```
-hyprpm add https://github.com/Garbaz/hyprland-scroll-resize-fix
-hyprpm enable scroll-resize-fix
+hyprpm add https://github.com/Garbaz/hyprland-scroll-proportional-resize
+hyprpm enable scroll-proportional-resize
 hyprpm reload
 ```
 
@@ -39,5 +39,5 @@ After a Hyprland update, `hyprpm update` rebuilds it.
 
 ```
 make
-hyprctl plugin load "$PWD/scroll-resize-fix.so"
+hyprctl plugin load "$PWD/scroll-proportional-resize.so"
 ```
